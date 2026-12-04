@@ -13,7 +13,7 @@
 
 | Resource                            | Created by | Purpose                                                                                               |
 |-------------------------------------|------------|-------------------------------------------------------------------------------------------------------|
-| S3 data bucket                      | Console    | The single RAG knowledge source (company profile)                                                     |
+| S3 data bucket                      | Console    | The single RAG knowledge source (miracle-profile.md)                                                  |
 | Bedrock Knowledge Base              | Console    | Give foundation models and agents contextual information from your company’s proprietary data sources |
 | S3 Vectors bucket                   | Console    | Store, index, and run similarity searches on vector embedding                                         |
 | IAM role `ChatbotRagRole`           | CLI        | Bedrock invoke + KB retrieve + CloudWatch Logs                                                        |

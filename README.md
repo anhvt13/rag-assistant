@@ -1,4 +1,4 @@
-# RAG Chatbot on AWS Architecture
+# RAG Chatbot by Amazon Bedrock
 
 ## Project Overview
 ### Introduction

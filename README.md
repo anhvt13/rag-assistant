@@ -40,7 +40,7 @@
 ## Project Onboarding
 ### 1. Create the S3 data bucket and upload the document
 **CLI (Console alternative):**
-```bash
+```
 REGION=ap-southeast-1
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 BUCKET_NAME="miracle-kb-data-${ACCOUNT_ID}"
@@ -98,7 +98,7 @@ see raw **retrieved chunks + scores** (exactly what the Lambda's `Retrieve` retu
 | `What was Miracle's revenue in FY 2025?`         | Revenue table / FAQ  |
 
 ### 5. Deploy the Lambda (CLI)
-```bash
+```
 export KNOWLEDGE_BASE_ID=ABCD1234EF        
 export REGION=ap-southeast-1              
 
@@ -106,12 +106,12 @@ export REGION=ap-southeast-1
 ```
 
 ### 6. Deploy the API Gateway HTTP API (CLI)
-```bash
+```
 ./scripts/deploy-apigw.sh
 ```
 
 ### 7. Deploy the Frontend (CLI)
-```bash
+```
 export API_URL=https://XXXX.execute-api.ap-southeast-1.amazonaws.com
 ./scripts/deploy-frontend.sh
 ```
@@ -136,7 +136,7 @@ The IAM permissions may already be correct — the real problem is that the **Ma
 agreement for the model was never created** (the automatic subscription did not
 complete). Confirm and fix it directly:  
 **1. Check the agreement status.**
-```bash
+```
 REGION=ap-southeast-1
 aws bedrock get-foundation-model-availability \
   --region "$REGION" --model-id cohere.embed-english-v3
@@ -158,7 +158,7 @@ Look at `agreementAvailability.status`:
 - `NOT_AVAILABLE` → no agreement yet, create ones
 
 **2. Create the agreement (starts a usage-based Marketplace subscription).**
-```bash
+```
 OFFER_TOKEN=$(aws bedrock list-foundation-model-agreement-offers \
   --region "$REGION" --model-id cohere.embed-english-v3 \
   --query 'offers[0].offerToken' --output text)
@@ -168,7 +168,7 @@ aws bedrock create-foundation-model-agreement \
   --offer-token "$OFFER_TOKEN"
 ```
 **3. Confirm it's active, then re-sync.**
-```bash
+```
 aws bedrock get-foundation-model-availability \
   --region "$REGION" --model-id cohere.embed-english-v3 \
   --query 'agreementAvailability.status'
